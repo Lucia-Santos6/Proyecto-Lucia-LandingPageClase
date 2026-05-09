@@ -1,0 +1,563 @@
+/* -----------------------------------------------------------VARIABLES GLOBALES----------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap'); /*FONT IMPORTADA*/
+
+
+/*-------------ESTRUCTURA DE PÁGINA WEB---------------------------*/
+* {
+    margin: 0;
+    padding: 0;
+    /* Box-sizing border-box incluye padding y border dentro del ancho total definido (evita errores de cálculo) */
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    /* Suaviza el desplazamiento cuando se usan enlaces internos (#) */
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Pseudo-clase :root para definir Custom Properties (Variables CSS). Facilita el mantenimiento y el cambio de temas (Dark/Light mode). */
+:root {
+    --bg-color: #080808;
+    --second-bg-color: #131313;
+    --text-color: #ffffff;
+    --main-color: #ff004f; 
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    /* Previene el desbordamiento horizontal inesperado en dispositivos móviles */
+    overflow-x: hidden;
+    /* Añadimos un padding al body para que el footer fijo no tape  el final de la sección "Home" o futuros contenidos */
+     padding-bottom: 70px; /* Altura estimada del footer */
+}
+
+/* -----------------------------------------------------------HEADER & NAVBAR (Layout)----------------------------------------------------------- */
+.header {
+    position: fixed; /* Mantiene el menú anclado en la parte superior del viewport */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 120px;
+    /* Efecto de cristal esmerilado (Glassmorphism) mediante transparencia */
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: space-between; /* Separa el logo de los enlaces al máximo */
+    align-items: center;
+    z-index: 100; /* Asegura que el menú esté por encima de cualquier otro elemento */
+}
+
+.logo {
+    font-size: 35px;
+    color: var(--main-color);
+    font-weight: 700;
+    /* Filtro de sombra para resaltar el texto sobre fondos variables */
+    filter: drop-shadow(0 0 5px var(--main-color));
+}
+
+.menu a {
+    font-size: 18px;
+    color: var(--text-color);
+    font-weight: 500;
+    margin-left: 35px;
+    /* Define la velocidad de interpolación entre el estado normal y el hover */
+    transition: 0.3s ease;
+}
+
+.menu a:hover,
+.menu a.active {
+    color: var(--main-color);
+    border-bottom: 2px solid var(--main-color); /* Indicador visual de posición */
+}
+
+/* -----------------------------------------------------------HOME SECTION (Hero Section)----------------------------------------------------------- */
+.TEXTO {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px; /* Espaciado moderno entre columnas sin usar márgenes manuales */
+    height: 100vh; /* Ocupa el 100% de la altura de la ventana del navegador */
+    padding: 0 120px;
+}
+
+.TEXTO-img img {
+    width: 450px;
+     /* Transforma la imagen cuadrada en un círculo perfecto */
+    /* Efecto de iluminación externa (Glow) */
+    box-shadow: 0 0 25px var(--main-color);
+    cursor: pointer;
+    transition: 0.4s ease-in-out;
+}
+
+.TEXTO-img img:hover {
+    /* Multi-capa de sombras para intensificar el efecto de resplandor neón */
+    box-shadow: 0 0 50px var(--main-color), 0 0 100px var(--main-color);
+    transform: scale(1.02); /* Efecto micro-interacción de aumento */
+}
+
+.TEXTO-CONTENIDO h1 {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1.3; /* Ajuste del interlineado para mejorar la legibilidad tipográfica */
+}
+
+.TEXTO-CONTENIDO span {
+    color: var(--main-color);
+}
+
+.TEXTO-CONTENIDO h3 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.TEXTO-CONTENIDO p {
+    font-size: 16px;
+    margin: 20px 0;
+    text-align: justify;
+    max-width: 600px; /* Limita el ancho para que las líneas no sean demasiado largas*/
+}
+
+/* -----------------------------------------------------------COMPONENTES (Social Icons & Buttons)----------------------------------------------------------- */
+.ICONOS a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: 2px solid var(--main-color);
+    font-size: 20px;
+    border-radius: 50%;
+    color: var(--main-color);
+    margin: 30px 15px 30px 0;
+
+    /* Transición suave para múltiples propiedades (color, bg, box-shadow) */
+    transition: 0.3s ease;
+}
+
+.ICONOS a:hover {
+    background: var(--main-color);
+    color: var(--bg-color); /* Inversión cromática para contraste */
+    box-shadow: 0 0 20px var(--main-color);
+    transform: translateY(-5px); /* Desplazamiento hacia arriba */
+}
+
+.BOTON {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--main-color);
+    border-radius: 40px;
+    font-size: 16px;
+    color: var(--text-color);
+    letter-spacing: 1px; /* Espaciado entre letras para un look más moderno */
+    font-weight: 600;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.BOTON:hover {
+    box-shadow: 0 0 20px var(--main-color);
+    transform: scale(1.05);
+}
+
+
+/* -----------------------------------------------------------FOOTER----------------------------------------------------------- */
+.footer {
+    position: fixed; /* Lo ancla a la ventana del navegador */
+    bottom: 0;       /* Posición en el borde inferior */
+    left: 0;
+    width: 100%;     /* Ocupa todo el ancho horizontal */
+    display: flex;
+    justify-content: space-between; /* Alinea texto a la izquierda y flecha a la derecha */
+    align-items: center;
+    flex-wrap: wrap; /* Permite que los elementos se apilen en pantallas muy pequeñas */
+    padding: 15px 120px; /* Mismo padding lateral que el header para simetría */
+    background: var(--second-bg-color); /* Color de fondo ligeramente más claro que el principal */
+    border-top: 2px solid var(--main-color); /* Línea decorativa neón superior */
+    z-index: 100; /* Asegura que esté por encima del contenido al hacer scroll */
+}
+
+.footer-textp p {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-color);
+}
+
+/* Contenedor del icono de subida */
+.footer-icono a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    background: var(--main-color);
+    border-radius: 8px; /* Bordes suavizados */
+    transition: 0.4s ease;
+}
+
+.footer-icono a i {
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+/* Efecto Hover complejo: Sombra paralela y elevación */
+.footer-icono a:hover {
+    box-shadow: 0 0 15px var(--main-color);
+    transform: translateY(-3px); /* Feedback visual de "presionable" */
+}
+
+/* -----------------------------------------------------------PÁGINA SOBRE MI----------------------------------------------------------- */
+.Informacion {
+    padding: 120px 8% 100px; /* Margen para no chocar con header/footer */
+}
+
+.Informacion-contenedor {
+    display: grid;
+    grid-template-columns: 350px 1fr; /* Columna fija para perfil y flexible para texto */
+    gap: 40px;
+    align-items: start;
+}
+
+/* Tarjetas (Cards) con efecto neón */
+.Caja {
+    background: var(--second-bg-color);
+    border: 2px solid transparent;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    transition: 0.4s ease;
+}
+
+.Caja:hover {
+    border-color: var(--main-color);
+    box-shadow: 0 0 20px var(--main-color);
+}
+
+/* Imagen de Perfil */
+.Imagen_Perfil {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+/* Etiquetas de Habilidades */
+.Habilidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.Habilidades-tags {
+    background: transparent;
+    border: 1px solid var(--main-color);
+    color: var(--text-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.Habilidades-tags:hover {
+    background: var(--main-color);
+    box-shadow: 0 0 10px var(--main-color);
+}
+
+/* Títulos y Secciones de Contenido */
+.header2 {
+    font-size: 45px;
+    margin-bottom: 30px;
+}
+
+.Cajas2 {
+    margin-bottom: 40px;
+}
+
+.Cajas2 h3 {
+    font-size: 24px;
+    color: var(--main-color);
+    margin-bottom: 15px;
+    border-left: 4px solid var(--main-color);
+    padding-left: 15px;
+}
+
+.Descripcion {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.Descripcion span {
+    color: var(--main-color);
+    font-weight: 600;
+}
+
+/* Lista de Proyectos */
+.Lista-Elemento {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.Lista-Elemento h4 {
+    color: var(--main-color);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Estilo de Trabajo (Checks) */
+.FormasDeTrabajar {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.FormasDeTrabajar li i {
+    color: var(--main-color);
+    margin-right: 10px;
+}
+
+
+/* -----------------------------------------------------------PÁGINA CV----------------------------------------------------------- */
+
+.CV-SECCION {
+    padding: 120px 8% 100px;
+    background: var(--bg-color);
+}
+
+.CV-CONTENEDOR {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.CV-COLUMNA .title {
+    font-size: 25px;
+    margin: 0 0 30px 20px;
+}
+
+/* Caja principal de la línea de tiempo */
+.CV-CAJA {
+    border-left: 3px solid var(--main-color);
+}
+
+.CV-CONTENEDOR {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 30px;
+}
+
+/* El punto de la línea de tiempo */
+.CV-CONTENEDOR::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -11px;
+    width: 20px;
+    height: 20px;
+    background: var(--main-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--main-color);
+}
+
+.CV-CONTENEDOR .AÑO {
+    font-size: 14px;
+    color: var(--main-color);
+    margin-bottom: 10px;
+}
+
+.CV-CONTENEDOR .AÑO i {
+    margin-right: 8px;
+}
+
+.CV-CONTENEDOR h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.CV-CONTENEDOR p {
+    font-size: 15px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* Tarjeta de contacto y descarga */
+.CV-CONTACTO {
+    background: var(--second-bg-color);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 0, 79, 0.2);
+    text-align: center;
+    margin-top: 20px;
+}
+
+.CONTACTO-INFORMACION {
+    margin: 20px 0;
+}
+
+.CONTACTO-INFORMACION p {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.CONTACTO-INFORMACION i {
+    color: var(--main-color);
+    margin-right: 10px;
+}
+
+/* -----------------------------------------------------------PÁGINA CONTACTO----------------------------------------------------------- */
+.seccion-contacto {
+    padding: 120px 8% 120px; /* Espacio para que no lo tape la cabecera ni el footer */
+    min-height: 100vh;
+}
+
+.contenedor-contacto {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    margin-top: 50px;
+}
+
+/* Columna de tarjetas de información */
+.info-contacto {
+    flex: 1;
+    max-width: 400px;
+}
+
+.tarjeta-dato {
+    background: var(--second-bg-color);
+    border: 1px solid #333;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.tarjeta-dato:hover {
+    border-color: var(--main-color);
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px var(--main-color);
+}
+
+.tarjeta-dato i {
+    font-size: 30px;
+    color: var(--main-color);
+    margin-bottom: 10px;
+}
+
+.tarjeta-dato h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.tarjeta-dato p {
+    color: #bbb;
+    font-size: 15px;
+}
+
+/* Estilo del Formulario */
+.formulario-contacto {
+    flex: 1;
+    background: var(--second-bg-color);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #333;
+}
+
+.caja-entrada {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.caja-entrada input, 
+.caja-entrada textarea {
+    width: 100%;
+    padding: 15px;
+    background: var(--bg-color);
+    border: 1px solid #444;
+    border-radius: 10px;
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+}
+
+.caja-entrada input:focus, 
+.caja-entrada textarea:focus {
+    border-color: var(--main-color);
+    outline: none;
+}
+
+/* -----------------------------------------------------------PÁGINA PROYECTO----------------------------------------------------------- */
+
+.seccion-proyectos {
+    padding: 120px 8% 100px;
+    text-align: center;
+}
+
+.lista-proyectos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.tarjeta-proyecto {
+    background: var(--second-bg-color);
+    padding: 40px 30px;
+    border-radius: 20px;
+    border: 1px solid #222;
+    transition: 0.4s ease;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Efecto al pasar el ratón */
+.tarjeta-proyecto:hover {
+    border-color: var(--main-color);
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(255, 0, 79, 0.2);
+}
+
+.tarjeta-proyecto i {
+    font-size: 45px;
+    color: var(--main-color);
+    margin-bottom: 20px;
+}
+
+.tarjeta-proyecto h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.tarjeta-proyecto p {
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Pequeñas etiquetas de tecnología */
+.etiquetas {
+    display: flex;
+    gap: 10px;
+}
+
+.etiquetas span {
+    font-size: 12px;
+    background: var(--bg-color);
+    color: var(--main-color);
+    padding: 5px 12px;
+    border-radius: 15px;
+    border: 1px solid var(--main-color);
+    font-weight: 500;
+}
